@@ -1,9 +1,11 @@
 
+// -------- imports ---------------
 
 const express = require('express');
 const app = express();
 
-app.set('view engine', 'ejs');
+
+app.set('view engine', 'ejs'); // sets EJS as the view engine
 
 const RESTAURANT = {
   name: 'The Green Byte Bistro',
@@ -59,6 +61,7 @@ const RESTAURANT = {
 
 //------------- routes ------------------------
 
+
 app.get('/', (req, res) => {
   res.render('home.ejs', { restaurant: RESTAURANT });
 });
@@ -75,12 +78,12 @@ app.get('/menu', (req, res) => {
 
 app.get('/menu/:category', (req, res) => {
   const category = req.params.category;
-  const menuItems = RESTAURANT.menu.filter(item => item.category === category); // 
+  const menuItems = RESTAURANT.menu.filter(item => item.category === category); // Filters the resaurant menu into a new array containing only items that match the requested category
   
   
-  const formattedCategory = category.charAt(0).toUpperCase() + category.slice(1);
+  const formattedCategory = category.charAt(0).toUpperCase() + category.slice(1); // using slice here to capitalize the first letter of the category to make it look a little nicer
 
-  res.render('category', { menuItems: menuItems, category: formattedCategory });
+  res.render('category', { menuItems: menuItems, category: formattedCategory }); // now this will render the 'category.ejs' view
 });
 
 
